@@ -1,5 +1,7 @@
+
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -16,19 +18,6 @@
 </head>
 
 <body>
-
-<div class="auth-screen" id="authScreen">
-    <form class="panel auth-card" id="authForm">
-        <h2>Clarity<span>OS</span></h2>
-        <p id="authTitle">Sign in to your workspace</p>
-        <input id="authUsername" placeholder="Username" autocomplete="username" required minlength="3" maxlength="30">
-        <input id="authEmail" type="email" placeholder="Email (optional)" autocomplete="email" class="hidden">
-        <input id="authPassword" type="password" placeholder="Password (8+ characters)" autocomplete="current-password" required minlength="8">
-        <button class="primary-button" type="submit" id="authSubmit">Sign in</button>
-        <button class="text-button" type="button" id="authSwitch">New here? Create an account</button>
-        <div id="authMessage" role="alert"></div>
-    </form>
-</div>
 
 <div class="app-shell">
 
@@ -116,15 +105,22 @@
                 <button id="menuToggle" class="menu-toggle">☰</button>
 
                 <div>
-                    <div class="breadcrumb">Workspace / <span id="currentPageName">Overview</span></div>
-                    <small class="topbar-subtitle">Your project intelligence workspace</small>
+                    <div class="breadcrumb">
+                        Workspace / <span id="currentPageName">Overview</span>
+                    </div>
+
+                    <small class="topbar-subtitle">
+                        Your project intelligence workspace
+                    </small>
                 </div>
 
             </div>
 
             <div class="topbar-right">
 
-                <button class="icon-button" id="themeToggle" title="Toggle theme">☼</button>
+                <button class="icon-button" id="themeToggle" title="Toggle theme">
+                    ☼
+                </button>
 
                 <button class="icon-button notification-button" id="notificationButton">
                     ♧
@@ -133,14 +129,12 @@
 
                 <div class="profile">
 
-                    <div class="profile-avatar" id="userInitial">?</div>
+                    <div class="profile-avatar">C</div>
 
                     <div>
-                        <strong id="userName">Guest</strong>
-                        <small id="userRole"></small>
+                        <strong>ClarityOS</strong>
+                        <small>Workspace</small>
                     </div>
-
-                    <button class="text-button" id="logoutButton">Log out</button>
 
                 </div>
 
@@ -176,58 +170,39 @@
             <div class="dashboard-grid">
 
                 <div class="stat-card">
-
                     <div class="stat-top">
                         <span>Total Analyses</span>
                         <span class="stat-icon purple">▤</span>
                     </div>
-
                     <h2 id="totalAnalyses">0</h2>
-
                     <small>Projects analyzed</small>
-
                 </div>
 
-
                 <div class="stat-card">
-
                     <div class="stat-top">
                         <span>Requirements</span>
                         <span class="stat-icon blue">☷</span>
                     </div>
-
                     <h2 id="totalRequirements">0</h2>
-
                     <small>Extracted requirements</small>
-
                 </div>
 
-
                 <div class="stat-card">
-
                     <div class="stat-top">
                         <span>Open Questions</span>
                         <span class="stat-icon orange">?</span>
                     </div>
-
                     <h2 id="totalQuestions">0</h2>
-
                     <small>Awaiting clarification</small>
-
                 </div>
 
-
                 <div class="stat-card">
-
                     <div class="stat-top">
                         <span>Average Clarity</span>
                         <span class="stat-icon green">◉</span>
                     </div>
-
                     <h2 id="averageClarity">0%</h2>
-
                     <small>Completeness indicator</small>
-
                 </div>
 
             </div>
@@ -238,14 +213,12 @@
                 <div class="panel">
 
                     <div class="panel-heading">
-
                         <div>
                             <h3>Requirement Intelligence</h3>
                             <p>Latest project analysis overview</p>
                         </div>
 
                         <span class="live-label">LIVE DATA</span>
-
                     </div>
 
                     <div class="chart-container">
@@ -278,15 +251,15 @@
                                 </defs>
 
                                 <path id="chartAreaFill"
-                                      d="M0 190 L600 190 L600 220 L0 220 Z"
-                                      fill="url(#chartGradient)"/>
+                                    d="M0 190 L600 190 L600 220 L0 220 Z"
+                                    fill="url(#chartGradient)"/>
 
                                 <path id="chartLine"
-                                      d="M0 190 L600 190"
-                                      fill="none"
-                                      stroke="#9878ff"
-                                      stroke-width="3"
-                                      stroke-linecap="round"/>
+                                    d="M0 190 L600 190"
+                                    fill="none"
+                                    stroke="#9878ff"
+                                    stroke-width="3"
+                                    stroke-linecap="round"/>
 
                             </svg>
 
@@ -306,12 +279,10 @@
                 <div class="panel clarity-panel">
 
                     <div class="panel-heading">
-
                         <div>
                             <h3>Clarity Distribution</h3>
                             <p>Requirement classification</p>
                         </div>
-
                     </div>
 
                     <div class="donut-wrapper">
@@ -355,7 +326,6 @@
             <div class="panel recent-panel">
 
                 <div class="panel-heading">
-
                     <div>
                         <h3>Recent Projects</h3>
                         <p>Your latest requirement analyses</p>
@@ -364,7 +334,6 @@
                     <button class="text-button" data-goto="history">
                         View all →
                     </button>
-
                 </div>
 
                 <div id="recentProjects">
@@ -391,7 +360,6 @@
         <section class="page" id="analyzer">
 
             <div class="page-heading">
-
                 <span class="eyebrow">INTELLIGENT REQUIREMENT DISCOVERY</span>
 
                 <h1>Requirement <span>Analyzer</span></h1>
@@ -400,26 +368,19 @@
                     Describe your project in everyday language.
                     ClarityOS will identify what is known and what needs clarification.
                 </p>
-
             </div>
 
             <div class="panel analyzer-panel">
 
                 <label for="projectName">Project name</label>
 
-                <input
-                    type="text"
-                    id="projectName"
-                    placeholder="e.g. Clothing E-commerce Website"
-                >
+                <input type="text" id="projectName"
+                    placeholder="e.g. Clothing E-commerce Website">
 
                 <label for="projectDescription">Project description</label>
 
-                <textarea
-                    id="projectDescription"
-                    rows="9"
-                    placeholder="Describe what you want to build, who will use it, and what you expect it to do..."
-                ></textarea>
+                <textarea id="projectDescription" rows="9"
+                    placeholder="Describe what you want to build, who will use it, and what you expect it to do..."></textarea>
 
                 <div class="input-footer">
 
@@ -445,6 +406,7 @@
                             <h3>Analysis Summary</h3>
                             <p>Structured findings from your request</p>
                         </div>
+
                         <span class="live-label">ANALYZED</span>
                     </div>
 
@@ -475,44 +437,43 @@
         <section class="page" id="clarification">
 
             <div class="page-heading">
-
                 <span class="eyebrow">INTERACTIVE DISCOVERY</span>
 
                 <h1>Guided <span>Clarification</span></h1>
 
                 <p>Resolve uncertainty through contextual follow-up questions.</p>
-
             </div>
 
             <div class="panel chat-panel">
 
                 <div class="chat-header">
+
                     <div class="assistant-avatar">✧</div>
 
                     <div>
                         <h3>Clarity Assistant</h3>
                         <span>Requirement clarification workspace</span>
                     </div>
+
                 </div>
 
                 <div id="chatMessages" class="chat-messages">
 
                     <div class="chat-message assistant">
-                        Hello! Start by analyzing a project request. I'll help identify
-                        missing details and ask relevant questions.
+                        Hello! Start by analyzing a project request.
+                        I'll help identify missing details and ask relevant questions.
                     </div>
 
                 </div>
 
                 <div class="chat-input-area">
 
-                    <input
-                        type="text"
-                        id="chatInput"
-                        placeholder="Answer the current clarification question..."
-                    >
+                    <input type="text" id="chatInput"
+                        placeholder="Answer the current clarification question...">
 
-                    <button id="sendMessage" class="primary-button">Send →</button>
+                    <button id="sendMessage" class="primary-button">
+                        Send →
+                    </button>
 
                 </div>
 
@@ -530,13 +491,11 @@
         <section class="page" id="requirements">
 
             <div class="page-heading">
-
                 <span class="eyebrow">PROJECT KNOWLEDGE</span>
 
                 <h1>Requirement <span>Registry</span></h1>
 
                 <p>Review confirmed, unclear and missing project information.</p>
-
             </div>
 
             <div class="panel">
@@ -567,13 +526,11 @@
         <section class="page" id="risks">
 
             <div class="page-heading">
-
                 <span class="eyebrow">PROJECT VALIDATION</span>
 
                 <h1>Risk <span>Analysis</span></h1>
 
                 <p>Identify unresolved decisions and potential project risks.</p>
-
             </div>
 
             <div class="panel">
@@ -604,13 +561,11 @@
         <section class="page" id="brief">
 
             <div class="page-heading">
-
                 <span class="eyebrow">DOCUMENT GENERATION</span>
 
                 <h1>Project <span>Brief</span></h1>
 
                 <p>Create a structured hand-off document from reviewed requirements.</p>
-
             </div>
 
             <div class="panel">
@@ -622,7 +577,9 @@
                         <p>Review and edit before exporting</p>
                     </div>
 
-                    <button class="secondary-button" id="saveBrief">Save version</button>
+                    <button class="secondary-button" id="saveBrief">
+                        Save version
+                    </button>
 
                     <button class="primary-button" id="downloadBrief">
                         ↓ Save as PDF
@@ -649,13 +606,11 @@
         <section class="page" id="history">
 
             <div class="page-heading">
-
                 <span class="eyebrow">WORKSPACE RECORDS</span>
 
                 <h1>Project <span>History</span></h1>
 
                 <p>Access previously analyzed projects.</p>
-
             </div>
 
             <div class="panel">
@@ -686,13 +641,11 @@
         <section class="page" id="settings">
 
             <div class="page-heading">
-
                 <span class="eyebrow">WORKSPACE CONFIGURATION</span>
 
                 <h1>Application <span>Settings</span></h1>
 
                 <p>Manage your ClarityOS workspace preferences.</p>
-
             </div>
 
             <div class="panel settings-panel">
@@ -725,6 +678,9 @@
     </main>
 
 </div>
+
+
+<!-- JAVASCRIPT -->
 
 <script src="script.js"></script>
 
