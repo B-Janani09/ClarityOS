@@ -1,0 +1,6 @@
+.secret_key
+clarityos.db
+__pycache__/
+*.pyc
+.env
+venv/

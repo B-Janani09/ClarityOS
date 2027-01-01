@@ -1,0 +1,732 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#080d19">
+
+    <title>ClarityOS | Requirement Intelligence</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="auth-screen" id="authScreen">
+    <form class="panel auth-card" id="authForm">
+        <h2>Clarity<span>OS</span></h2>
+        <p id="authTitle">Sign in to your workspace</p>
+        <input id="authUsername" placeholder="Username" autocomplete="username" required minlength="3" maxlength="30">
+        <input id="authEmail" type="email" placeholder="Email (optional)" autocomplete="email" class="hidden">
+        <input id="authPassword" type="password" placeholder="Password (8+ characters)" autocomplete="current-password" required minlength="8">
+        <button class="primary-button" type="submit" id="authSubmit">Sign in</button>
+        <button class="text-button" type="button" id="authSwitch">New here? Create an account</button>
+        <div id="authMessage" role="alert"></div>
+    </form>
+</div>
+
+<div class="app-shell">
+
+    <!-- SIDEBAR -->
+
+    <aside class="sidebar" id="sidebar">
+
+        <div class="brand">
+            <div class="brand-logo">C</div>
+
+            <div>
+                <h2>Clarity<span>OS</span></h2>
+                <small>REQUIREMENT INTELLIGENCE</small>
+            </div>
+        </div>
+
+        <div class="workspace-label">WORKSPACE</div>
+
+        <nav class="navigation">
+
+            <button class="nav-item active" data-page="dashboard">
+                <span>◫</span> Overview
+            </button>
+
+            <button class="nav-item" data-page="analyzer">
+                <span>⌕</span> Requirement Analyzer
+            </button>
+
+            <button class="nav-item" data-page="clarification">
+                <span>✧</span> Clarification
+            </button>
+
+            <button class="nav-item" data-page="requirements">
+                <span>☷</span> Requirements
+            </button>
+
+            <button class="nav-item" data-page="risks">
+                <span>△</span> Risk Analysis
+            </button>
+
+            <button class="nav-item" data-page="brief">
+                <span>▤</span> Project Brief
+            </button>
+
+            <button class="nav-item" data-page="history">
+                <span>◷</span> Project History
+            </button>
+
+        </nav>
+
+        <div class="workspace-label second-label">PREFERENCES</div>
+
+        <nav class="navigation">
+
+            <button class="nav-item" data-page="settings">
+                <span>⚙</span> Settings
+            </button>
+
+        </nav>
+
+        <div class="sidebar-bottom">
+
+            <div class="status-indicator"></div>
+
+            <div>
+                <strong>System operational</strong>
+                <small>ClarityOS workspace</small>
+            </div>
+
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN APPLICATION -->
+
+    <main class="main-content">
+
+        <!-- TOPBAR -->
+
+        <header class="topbar">
+
+            <div class="topbar-left">
+
+                <button id="menuToggle" class="menu-toggle">☰</button>
+
+                <div>
+                    <div class="breadcrumb">Workspace / <span id="currentPageName">Overview</span></div>
+                    <small class="topbar-subtitle">Your project intelligence workspace</small>
+                </div>
+
+            </div>
+
+            <div class="topbar-right">
+
+                <button class="icon-button" id="themeToggle" title="Toggle theme">☼</button>
+
+                <button class="icon-button notification-button" id="notificationButton">
+                    ♧
+                    <span></span>
+                </button>
+
+                <div class="profile">
+
+                    <div class="profile-avatar" id="userInitial">?</div>
+
+                    <div>
+                        <strong id="userName">Guest</strong>
+                        <small id="userRole"></small>
+                    </div>
+
+                    <button class="text-button" id="logoutButton">Log out</button>
+
+                </div>
+
+            </div>
+
+        </header>
+
+
+        <!-- DASHBOARD -->
+
+        <section class="page active-page" id="dashboard">
+
+            <div class="welcome-section">
+
+                <div>
+                    <span class="eyebrow">PROJECT INTELLIGENCE PLATFORM</span>
+
+                    <h1>Understand before<br>you <span>build.</span></h1>
+
+                    <p>
+                        Transform unclear project requests into structured,
+                        actionable requirements.
+                    </p>
+                </div>
+
+                <button class="primary-button" data-goto="analyzer">
+                    + New Analysis
+                </button>
+
+            </div>
+
+
+            <div class="dashboard-grid">
+
+                <div class="stat-card">
+
+                    <div class="stat-top">
+                        <span>Total Analyses</span>
+                        <span class="stat-icon purple">▤</span>
+                    </div>
+
+                    <h2 id="totalAnalyses">0</h2>
+
+                    <small>Projects analyzed</small>
+
+                </div>
+
+
+                <div class="stat-card">
+
+                    <div class="stat-top">
+                        <span>Requirements</span>
+                        <span class="stat-icon blue">☷</span>
+                    </div>
+
+                    <h2 id="totalRequirements">0</h2>
+
+                    <small>Extracted requirements</small>
+
+                </div>
+
+
+                <div class="stat-card">
+
+                    <div class="stat-top">
+                        <span>Open Questions</span>
+                        <span class="stat-icon orange">?</span>
+                    </div>
+
+                    <h2 id="totalQuestions">0</h2>
+
+                    <small>Awaiting clarification</small>
+
+                </div>
+
+
+                <div class="stat-card">
+
+                    <div class="stat-top">
+                        <span>Average Clarity</span>
+                        <span class="stat-icon green">◉</span>
+                    </div>
+
+                    <h2 id="averageClarity">0%</h2>
+
+                    <small>Completeness indicator</small>
+
+                </div>
+
+            </div>
+
+
+            <div class="dashboard-columns">
+
+                <div class="panel">
+
+                    <div class="panel-heading">
+
+                        <div>
+                            <h3>Requirement Intelligence</h3>
+                            <p>Latest project analysis overview</p>
+                        </div>
+
+                        <span class="live-label">LIVE DATA</span>
+
+                    </div>
+
+                    <div class="chart-container">
+
+                        <div class="chart-y-axis">
+                            <span>100</span>
+                            <span>75</span>
+                            <span>50</span>
+                            <span>25</span>
+                            <span>0</span>
+                        </div>
+
+                        <div class="chart-area">
+
+                            <div class="chart-grid-lines">
+                                <span></span>
+                                <span></span>
+                                <span></span>
+                                <span></span>
+                                <span></span>
+                            </div>
+
+                            <svg viewBox="0 0 600 220" preserveAspectRatio="none">
+
+                                <defs>
+                                    <linearGradient id="chartGradient" x1="0" y1="0" x2="0" y2="1">
+                                        <stop offset="0%" stop-color="#9675ff" stop-opacity=".35"/>
+                                        <stop offset="100%" stop-color="#9675ff" stop-opacity="0"/>
+                                    </linearGradient>
+                                </defs>
+
+                                <path id="chartAreaFill"
+                                      d="M0 190 L600 190 L600 220 L0 220 Z"
+                                      fill="url(#chartGradient)"/>
+
+                                <path id="chartLine"
+                                      d="M0 190 L600 190"
+                                      fill="none"
+                                      stroke="#9878ff"
+                                      stroke-width="3"
+                                      stroke-linecap="round"/>
+
+                            </svg>
+
+                            <div class="chart-labels" id="chartLabels"></div>
+
+                        </div>
+
+                    </div>
+
+                    <p class="chart-note">
+                        Your actual project activity will appear here.
+                    </p>
+
+                </div>
+
+
+                <div class="panel clarity-panel">
+
+                    <div class="panel-heading">
+
+                        <div>
+                            <h3>Clarity Distribution</h3>
+                            <p>Requirement classification</p>
+                        </div>
+
+                    </div>
+
+                    <div class="donut-wrapper">
+
+                        <div class="donut-chart" id="donutChart">
+                            <div class="donut-center">
+                                <strong id="donutTotal">0</strong>
+                                <small>Items</small>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <div class="legend">
+
+                        <div>
+                            <span class="legend-dot confirmed"></span>
+                            Confirmed
+                            <strong id="confirmedCount">0</strong>
+                        </div>
+
+                        <div>
+                            <span class="legend-dot unclear"></span>
+                            Unclear
+                            <strong id="unclearCount">0</strong>
+                        </div>
+
+                        <div>
+                            <span class="legend-dot missing"></span>
+                            Missing
+                            <strong id="missingCount">0</strong>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div class="panel recent-panel">
+
+                <div class="panel-heading">
+
+                    <div>
+                        <h3>Recent Projects</h3>
+                        <p>Your latest requirement analyses</p>
+                    </div>
+
+                    <button class="text-button" data-goto="history">
+                        View all →
+                    </button>
+
+                </div>
+
+                <div id="recentProjects">
+
+                    <div class="empty-state">
+                        <span>▤</span>
+                        <h3>No projects analyzed yet</h3>
+                        <p>Start by entering your first project request.</p>
+
+                        <button class="secondary-button" data-goto="analyzer">
+                            Start analysis
+                        </button>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ANALYZER -->
+
+        <section class="page" id="analyzer">
+
+            <div class="page-heading">
+
+                <span class="eyebrow">INTELLIGENT REQUIREMENT DISCOVERY</span>
+
+                <h1>Requirement <span>Analyzer</span></h1>
+
+                <p>
+                    Describe your project in everyday language.
+                    ClarityOS will identify what is known and what needs clarification.
+                </p>
+
+            </div>
+
+            <div class="panel analyzer-panel">
+
+                <label for="projectName">Project name</label>
+
+                <input
+                    type="text"
+                    id="projectName"
+                    placeholder="e.g. Clothing E-commerce Website"
+                >
+
+                <label for="projectDescription">Project description</label>
+
+                <textarea
+                    id="projectDescription"
+                    rows="9"
+                    placeholder="Describe what you want to build, who will use it, and what you expect it to do..."
+                ></textarea>
+
+                <div class="input-footer">
+
+                    <span>Be as descriptive as possible for better analysis.</span>
+
+                    <button class="primary-button" id="analyzeButton">
+                        ✧ Analyze Requirements
+                    </button>
+
+                </div>
+
+                <div id="analysisMessage"></div>
+
+            </div>
+
+
+            <div id="analysisResults" class="analysis-results hidden">
+
+                <div class="panel">
+
+                    <div class="panel-heading">
+                        <div>
+                            <h3>Analysis Summary</h3>
+                            <p>Structured findings from your request</p>
+                        </div>
+                        <span class="live-label">ANALYZED</span>
+                    </div>
+
+                    <div id="analysisSummary"></div>
+
+                </div>
+
+                <div class="panel">
+
+                    <div class="panel-heading">
+                        <div>
+                            <h3>Extracted Requirements</h3>
+                            <p>Evidence-based classification</p>
+                        </div>
+                    </div>
+
+                    <div id="analysisRequirements"></div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- CLARIFICATION -->
+
+        <section class="page" id="clarification">
+
+            <div class="page-heading">
+
+                <span class="eyebrow">INTERACTIVE DISCOVERY</span>
+
+                <h1>Guided <span>Clarification</span></h1>
+
+                <p>Resolve uncertainty through contextual follow-up questions.</p>
+
+            </div>
+
+            <div class="panel chat-panel">
+
+                <div class="chat-header">
+                    <div class="assistant-avatar">✧</div>
+
+                    <div>
+                        <h3>Clarity Assistant</h3>
+                        <span>Requirement clarification workspace</span>
+                    </div>
+                </div>
+
+                <div id="chatMessages" class="chat-messages">
+
+                    <div class="chat-message assistant">
+                        Hello! Start by analyzing a project request. I'll help identify
+                        missing details and ask relevant questions.
+                    </div>
+
+                </div>
+
+                <div class="chat-input-area">
+
+                    <input
+                        type="text"
+                        id="chatInput"
+                        placeholder="Answer the current clarification question..."
+                    >
+
+                    <button id="sendMessage" class="primary-button">Send →</button>
+
+                </div>
+
+                <p class="chat-hint">
+                    Answers should reflect the customer's actual decisions.
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- REQUIREMENTS -->
+
+        <section class="page" id="requirements">
+
+            <div class="page-heading">
+
+                <span class="eyebrow">PROJECT KNOWLEDGE</span>
+
+                <h1>Requirement <span>Registry</span></h1>
+
+                <p>Review confirmed, unclear and missing project information.</p>
+
+            </div>
+
+            <div class="panel">
+
+                <div class="panel-heading">
+                    <div>
+                        <h3>All Requirements</h3>
+                        <p>Evidence-linked project information</p>
+                    </div>
+                </div>
+
+                <div id="requirementsList">
+
+                    <div class="empty-state">
+                        <h3>No requirements available</h3>
+                        <p>Analyze a project to populate this section.</p>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- RISK ANALYSIS -->
+
+        <section class="page" id="risks">
+
+            <div class="page-heading">
+
+                <span class="eyebrow">PROJECT VALIDATION</span>
+
+                <h1>Risk <span>Analysis</span></h1>
+
+                <p>Identify unresolved decisions and potential project risks.</p>
+
+            </div>
+
+            <div class="panel">
+
+                <div class="panel-heading">
+                    <div>
+                        <h3>Potential Project Risks</h3>
+                        <p>Generated from requirement gaps and ambiguities</p>
+                    </div>
+                </div>
+
+                <div id="riskList">
+
+                    <div class="empty-state">
+                        <h3>No risk analysis available</h3>
+                        <p>Analyze a project to discover potential risks.</p>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- PROJECT BRIEF -->
+
+        <section class="page" id="brief">
+
+            <div class="page-heading">
+
+                <span class="eyebrow">DOCUMENT GENERATION</span>
+
+                <h1>Project <span>Brief</span></h1>
+
+                <p>Create a structured hand-off document from reviewed requirements.</p>
+
+            </div>
+
+            <div class="panel">
+
+                <div class="panel-heading">
+
+                    <div>
+                        <h3>Editable Project Brief</h3>
+                        <p>Review and edit before exporting</p>
+                    </div>
+
+                    <button class="secondary-button" id="saveBrief">Save version</button>
+
+                    <button class="primary-button" id="downloadBrief">
+                        ↓ Save as PDF
+                    </button>
+
+                </div>
+
+                <div id="briefContent" class="brief-content">
+
+                    <div class="empty-state">
+                        <h3>Your project brief will appear here</h3>
+                        <p>Analyze a project to generate its structured brief.</p>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- HISTORY -->
+
+        <section class="page" id="history">
+
+            <div class="page-heading">
+
+                <span class="eyebrow">WORKSPACE RECORDS</span>
+
+                <h1>Project <span>History</span></h1>
+
+                <p>Access previously analyzed projects.</p>
+
+            </div>
+
+            <div class="panel">
+
+                <div class="panel-heading">
+                    <div>
+                        <h3>Saved Analyses</h3>
+                        <p>Persistent local project records</p>
+                    </div>
+                </div>
+
+                <div id="historyList">
+
+                    <div class="empty-state">
+                        <h3>No saved projects</h3>
+                        <p>Your analysis history will appear here.</p>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- SETTINGS -->
+
+        <section class="page" id="settings">
+
+            <div class="page-heading">
+
+                <span class="eyebrow">WORKSPACE CONFIGURATION</span>
+
+                <h1>Application <span>Settings</span></h1>
+
+                <p>Manage your ClarityOS workspace preferences.</p>
+
+            </div>
+
+            <div class="panel settings-panel">
+
+                <h3>Workspace information</h3>
+
+                <label>Workspace name</label>
+                <input type="text" value="ClarityOS Workspace" readonly>
+
+                <label>Application version</label>
+                <input type="text" value="2.0" readonly>
+
+                <label>Storage</label>
+                <input type="text" value="SQLite database on the server" readonly>
+
+                <div class="settings-note">
+                    Analysis is rule-based. No external AI model is used.
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <footer class="footer">
+            <span>ClarityOS</span>
+            <span>From vague ideas to clear project plans.</span>
+        </footer>
+
+    </main>
+
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>
